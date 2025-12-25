@@ -1,0 +1,18 @@
+flowchart TD
+    A[Admin] -->|Login| B[Frontend]
+    B --> C[Backend API]
+
+    %% User Management
+    C -->|Activate / Deactivate Users| D[Admin Management Module]
+    D --> C
+    D --> E[(Database)]
+    D --> F[Email Service]
+
+    %% Course Payment Settings
+    C -->|Set Payment Model & Price| G[Course Management Module]
+    G --> C
+    G --> E
+
+    %% View Reports / Lists
+    C -->|View Courses / Users / Payments| H[Reporting Module]
+    H --> E

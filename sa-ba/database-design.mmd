@@ -1,0 +1,72 @@
+erDiagram
+
+    USERS {
+        uuid id PK
+        string email
+        string password
+        string role
+        string status
+        datetime created_at
+    }
+
+    COURSES {
+        uuid id PK
+        uuid teacher_id FK
+        string title
+        string description
+        string payment_model
+        float price
+        string status
+        datetime created_at
+    }
+
+    ENROLLMENTS {
+        uuid id PK
+        uuid student_id FK
+        uuid course_id FK
+        datetime enrolled_at
+    }
+
+    SESSIONS {
+        uuid id PK
+        uuid course_id FK
+        string meet_link
+        datetime start_time
+        datetime end_time
+        string status
+    }
+
+    ATTENDANCE {
+        uuid id PK
+        uuid session_id FK
+        uuid student_id FK
+        string status
+        datetime join_time
+        datetime leave_time
+    }
+
+    PAYMENTS {
+        uuid id PK
+        uuid enrollment_id FK
+        float amount
+        string status
+        datetime due_date
+        datetime paid_at
+    }
+
+    AUDIT_LOGS {
+        uuid id PK
+        uuid user_id FK
+        string action
+        string entity
+        datetime created_at
+    }
+
+    USERS ||--o{ COURSES : teaches
+    USERS ||--o{ ENROLLMENTS : enrolls
+    COURSES ||--o{ ENROLLMENTS : has
+    COURSES ||--o{ SESSIONS : schedules
+    SESSIONS ||--o{ ATTENDANCE : records
+    USERS ||--o{ ATTENDANCE : attends
+    ENROLLMENTS ||--|| PAYMENTS : generates
+    USERS ||--o{ AUDIT_LOGS : performs

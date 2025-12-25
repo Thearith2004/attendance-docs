@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant Student
+    participant UI as Frontend
+    participant API as Backend API
+    participant DB as Database
+    participant Email as Email Service
+
+    Student->>UI: Enroll course
+    UI->>API: Enrollment request
+    API->>DB: Check existing enrollment
+    API->>DB: Create enrollment
+    API->>DB: Create payment (pending)
+    API->>Email: Send enrollment email
+    API-->>UI: Enrollment success

@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant Teacher
+    participant UI as Frontend
+    participant API as Backend API
+    participant Google as Google Calendar API
+    participant DB as Database
+
+    Teacher->>UI: Create session
+    UI->>API: Schedule session request
+    API->>Google: Create calendar event
+    Google-->>API: Meet link + event ID
+    API->>DB: Save session
+    API-->>UI: Success response
+
+    alt Google API fails
+        API-->>UI: Error message
+    end

@@ -1,0 +1,21 @@
+flowchart TD
+    A[Teacher] -->|Login/Register| B[Frontend]
+    B --> C[Backend API]
+
+    %% Course Management
+    C -->|Create/Edit/Delete Course| D[Course Management Module]
+    D --> C
+    D --> E[(Database)]
+
+    %% Session Management
+    C -->|Schedule Session| F[Session Management Module]
+    F -->|Create Google Calendar Event| G[Google Calendar / Meet API]
+    F -->|Notify Students| H[Email Service]
+    F --> E
+
+    %% Attendance
+    C -->|View / Edit Attendance| I[Attendance Module]
+    I -->|Automatic Attendance Tracking| J[Background Job]
+    J --> G
+    J --> E
+    I --> E

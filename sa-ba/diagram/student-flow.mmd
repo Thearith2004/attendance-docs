@@ -1,0 +1,18 @@
+flowchart TD
+    A[Student] -->|Login/Register| B[Frontend]
+    B --> C[Backend API]
+
+    C -->|View Published Courses| D[Course Management Module]
+    C -->|Enroll in Course| E[Enrollment Module]
+    E -->|Create Payment Record| F[Payment Module]
+    E -->|Send Confirmation Email| G[Email Service]
+
+    C -->|View Attendance History| H[Attendance Module]
+    C -->|View Payment History| F
+
+    %% Database
+    C --> I[(Database)]
+    D --> I
+    E --> I
+    F --> I
+    H --> I

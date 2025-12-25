@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant Teacher
+    participant UI as Frontend
+    participant API as Backend API
+    participant DB as Database
+
+    Teacher->>UI: Edit attendance
+    UI->>API: Update attendance request
+    API->>DB: Validate ownership
+    API->>DB: Update attendance
+    API->>DB: Create audit log
+    API-->>UI: Update success

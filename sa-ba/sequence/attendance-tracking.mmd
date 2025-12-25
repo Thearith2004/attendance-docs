@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant Scheduler
+    participant Job as Background Job
+    participant API as Backend API
+    participant Google as Google Meet API
+    participant DB as Database
+
+    Scheduler->>Job: Trigger every 5 minutes
+    Job->>API: Start attendance check
+    API->>DB: Get active sessions
+    API->>Google: Fetch participants
+    Google-->>API: Participant list
+    API->>DB: Match students & update attendance
+    API->>DB: Update session status
+    API-->>Job: Success
+
+    alt Google API fails
+        API->>DB: Mark attendance as pending
+        API-->>Job: Log failure
+    end

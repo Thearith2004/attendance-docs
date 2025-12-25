@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant User
+    participant UI as Frontend
+    participant API as Backend API
+    participant DB as Database
+    participant Admin
+    participant Email as Email Service
+
+    User->>UI: Register account
+    UI->>API: Registration request
+    API->>DB: Create inactive user
+    API->>Email: Send activation notice
+    API-->>UI: Registration success
+
+    Admin->>UI: Activate user
+    UI->>API: Activate request
+    API->>DB: Update user status
+    API-->>Admin: Activation success
